@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Romain NARDOZZI - Frigoriste</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #5b9db8;
+            --dark-blue: #2d5a6b;
+            --accent-cyan: #4dd0e1;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: #e8ecef;
+            padding: 20px;
+        }
+
+        .page-wrapper {
+            max-width: 210mm;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .container {
+            width: 210mm;
+            height: 297mm;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Responsive adjustments */
+        @media screen and (max-width: 1024px) {
+            .container {
+                height: auto; /* Remove fixed height for flexibility */
+                min-height: 297mm;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .container {
+                width: 100%;
+                min-height: auto; /* Full flexibility */
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            position: absolute;
+            top: 10px;
+            background: rgba(255,255,255,0.95);
+            border: 2px solid white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--dark-blue);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            background: white;
+        }
+
+        .btn-left {
+            left: 15px;
+        }
+
+        .btn-right {
+            right: 15px;
+        }
+
+        /* MODE ÉCRAN (default) - Couleurs vives */
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--text-light);
+            padding: 32px 40px 28px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-content h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-content h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-light);
+            background: rgba(77, 208, 225, 0.3);
+            padding: 8px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .contact-info {
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 60% 40%;
+            flex: 1;
+            overflow: visible; /* Allow content to flow naturally */
+        }
+
+        /* Ensure text wraps properly */
+        .skill-item,
+        .degree,
+        .school,
+        .language-header,
+        .company,
+        .description {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        /* Responsive grid adjustment */
+        @media screen and (max-width: 900px) {
+            .content {
+                grid-template-columns: 55% 45%; /* Better balance for medium screens */
+            }
+        }
+
+        .main-content {
+            padding: 28px 28px 18px;
+            border-right: 3px solid var(--accent-cyan);
+        }
+
+        .sidebar {
+            background: var(--bg-light);
+            padding: 28px 24px 18px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--dark-blue);
+            margin-bottom: 14px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .language-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--primary-blue));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .skill-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* MODE IMPRESSION - Gris économie encre */
+        body.print-mode {
+            background: #ffffff;
+        }
+
+        body.print-mode .header-wrapper {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%);
+            color: var(--text-dark);
+        }
+
+        body.print-mode .header-content h2 {
+            color: var(--text-dark);
+            background: rgba(0,0,0,0.08);
+            border: 2px solid #666;
+            text-shadow: none;
+        }
+
+        body.print-mode .main-content {
+            border-right: 2px solid #999;
+        }
+
+        body.print-mode .sidebar {
+            background: #f5f5f5;
+        }
+
+        body.print-mode .section-title {
+            border-bottom: 2px solid #666;
+        }
+
+        body.print-mode .skill-item::before {
+            color: #666;
+        }
+
+        body.print-mode .language-level-fill {
+            background: #666;
+        }
+
+        body.print-mode .btn {
+            opacity: 0.4;
+        }
+
+        /* Experience Items */
+        .experience-item {
+            margin-bottom: 16px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            color: var(--dark-blue);
+            font-size: 15px;
+        }
+
+        .job-date {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        .company {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.4;
+        }
+
+        /* Skills - More spacing and flexible wrapping */
+        .skill-item {
+            margin-bottom: 11px;
+            font-size: 12px;
+            line-height: 1.5;
+            padding-left: 16px;
+            position: relative;
+            word-break: break-word; /* Force wrapping on long words */
+        }
+
+        @media screen and (max-width: 900px) {
+            .skill-item {
+                font-size: 11px; /* Slightly smaller for tight spaces */
+                line-height: 1.4;
+            }
+        }
+
+        /* Formation */
+        .formation-item {
+            margin-bottom: 15px;
+        }
+
+        .degree {
+            font-weight: 700;
+            color: var(--dark-blue);
+            font-size: 14px;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .school {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Languages - SVG FLAGS on screen, CODES in print */
+        .language-item {
+            margin-bottom: 18px;
+        }
+
+        .language-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .language-level-text {
+            font-size: 11px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .language-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SVG Flag - VISIBLE on screen - Reduced size */
+        .flag-svg {
+            width: 20px;
+            height: 13px;
+            flex-shrink: 0;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Code version - HIDDEN on screen, VISIBLE in print */
+        .country-code {
+            display: none;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark-blue);
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            border: 1px solid var(--dark-blue);
+            padding: 2px 4px;
+            border-radius: 3px;
+            background: rgba(91, 157, 184, 0.1);
+        }
+
+        body.print-mode .country-code {
+            color: #333;
+            border-color: #666;
+            background: #f0f0f0;
+        }
+
+        .language-level {
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+
+        /* PRINT MEDIA */
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .page-wrapper {
+                max-width: 100%;
+            }
+
+            .btn {
+                display: none !important;
+            }
+
+            .container {
+                box-shadow: none;
+                width: 100%;
+                height: auto;
+            }
+
+            /* Hide SVG flags, show codes in print */
+            .flag-svg {
+                display: none !important;
+            }
+
+            .country-code {
+                display: block !important;
+            }
+
+            body.print-mode .country-code {
+                color: #333;
+                border-color: #666;
+                background: #f0f0f0;
+            }
+
+            /* Force color printing in screen mode */
+            body:not(.print-mode) * {
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            /* Ensure bars are visible */
+            .language-level {
+                border: 1px solid #999;
+            }
+            
+            .language-level-fill {
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                height: auto;
+                min-height: 100vh;
+                width: 100%;
+            }
+
+            .btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+
+            .btn-left,
+            .btn-right {
+                position: relative;
+                left: auto;
+                right: auto;
+            }
+
+            .header-wrapper {
+                padding: 30px 20px;
+            }
+
+            .header-content h1 {
+                font-size: 26px;
+            }
+
+            .header-content h2 {
+                font-size: 18px;
+            }
+
+            .contact-info {
+                font-size: 11px;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile ordering: Experiences -> Competences -> Formation -> Langues */
+            .main-content {
+                border-right: none;
+                display: contents; /* Break out of grid to reorder children */
+            }
+
+            .sidebar {
+                display: contents; /* Break out of grid to reorder children */
+            }
+
+            .section-experiences {
+                order: 1;
+                border-bottom: 3px solid var(--accent-cyan);
+                padding: 28px 20px;
+            }
+
+            .section-competences {
+                order: 2;
+                background: var(--bg-light);
+                padding: 28px 20px;
+            }
+
+            .section-formation {
+                order: 3;
+                padding: 28px 20px;
+            }
+
+            .section-langues {
+                order: 4;
+                background: var(--bg-light);
+                padding: 28px 20px;
+            }
+
+            body.print-mode .section-experiences {
+                border-bottom: 2px solid #999;
+            }
+
+            body.print-mode .section-competences,
+            body.print-mode .section-langues {
+                background: #f5f5f5;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .header-content h1 {
+                font-size: 22px;
+            }
+
+            .header-content h2 {
+                font-size: 14px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        .mobile-buttons {
+            display: none;
+        }
+
+        @media screen and (max-width: 768px) {
+            .btn-left,
+            .btn-right {
+                display: none;
+            }
+
+            .mobile-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .mobile-buttons .btn {
+                position: relative;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Mobile Buttons -->
+        <div class="mobile-buttons">
+            <button class="btn" onclick="toggleMode()">
+                <span id="mode-icon-mobile">🖨️</span>
+                <span id="mode-text-mobile">Impression</span>
+            </button>
+            <button class="btn" onclick="downloadPDF()">
+                📥 Télécharger
+            </button>
+        </div>
+
+        <!-- CV Container -->
+        <div class="container">
+            <!-- Desktop Buttons -->
+            <button class="btn btn-left" onclick="toggleMode()">
+                <span id="mode-icon">🖨️</span>
+                <span id="mode-text">Impression</span>
+            </button>
+            <button class="btn btn-right" onclick="downloadPDF()">
+                📥 Télécharger
+            </button>
+
+            <header class="header-wrapper">
+                <div class="header-content">
+                    <h1>Romain NARDOZZI</h1>
+                    <h2>FRIGORISTE</h2>
+                    <div class="contact-info">
+                        <span>📧 nardozzi.romain@gmail.com</span>
+                        <span>📱 +660745083</span>
+                        <span>📍 Noyelles-sous-Lens</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- LEFT: EXPÉRIENCES + FORMATION (60%) -->
+                <main class="main-content">
+                    <section class="section section-experiences">
+                        <h3 class="section-title">Expériences Professionnelles</h3>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <span class="job-title">Cablette de Lens</span>
+                                <span class="job-date">mai 2024 à ce jour</span>
+                            </div>
+                            <div class="description">At vero eos et accusamus et iusto odio dignissimos ducimus qui</div>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <span class="job-title">Chargé d'étude</span>
+                                <span class="job-date">Novembre 2020 à Présent</span>
+                            </div>
+                            <div class="company">(CLIM) Valengreen Vitry en Artois</div>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <span class="job-title">Empaqueteur</span>
+                                <span class="job-date">Août 2020</span>
+                            </div>
+                            <div class="company">Entreprise Méo Fichiaux</div>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <span class="job-title">Empaqueteur</span>
+                                <span class="job-date">Juillet 2019</span>
+                            </div>
+                            <div class="company">Entreprise Méo Fichiaux</div>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <span class="job-title">Animateur</span>
+                                <span class="job-date">Juillet 2018</span>
+                            </div>
+                            <div class="company">Centre de loisir école Jean Moulin Noyelles-sous-Lens</div>
+                        </div>
+                    </section>
+
+                    <section class="section section-formation">
+                        <h3 class="section-title">Formation</h3>
+                        <div class="formation-item">
+                            <div class="degree">BTS FED (fluide énergie domotique) - 2021</div>
+                            <div class="school">Lycée Edmond Labbé</div>
+                        </div>
+                        <div class="formation-item">
+                            <div class="degree">BAFA - 2018</div>
+                            <div class="school">Familles Rurales Arras 2018</div>
+                        </div>
+                        <div class="formation-item">
+                            <div class="degree">BAC STI2D option EE (Énergie Environnement) - 2018</div>
+                            <div class="school">Lycée Luis Pasteur Hénin-Beaumont</div>
+                        </div>
+                        <div class="formation-item">
+                            <div class="degree">Permis B et véhicule</div>
+                        </div>
+                    </section>
+                </main>
+
+                <!-- RIGHT: COMPÉTENCES + LANGUES (40%) -->
+                <aside class="sidebar">
+                    <section class="section section-competences">
+                        <h3 class="section-title">Compétences</h3>
+                        <div class="skill-item">Respecter les normes de qualité, sécurité environnemental</div>
+                        <div class="skill-item">Lire et interpréter schéma électrique et fiches d'instructions</div>
+                        <div class="skill-item">Déterminer la charge de fluide frigorifique, tirer au vide l'installation et charger le circuit</div>
+                        <div class="skill-item">Connaître les matériaux et matériels utilisez</div>
+                        <div class="skill-item">Posséder un bon esprit d'équipe et être capable de s'adapter aux autres</div>
+                        <div class="skill-item">Effectuer le démarrage de l'installation, ajuster les réglages paramètre de fonctionnement, de régulation, de température et de pression</div>
+                    </section>
+
+                    <section class="section section-langues">
+                        <h3 class="section-title">Langues</h3>
+                        <div class="language-item">
+                            <div class="language-header">
+                                <span>Français</span>
+                                <span class="language-level-text">Natif</span>
+                            </div>
+                            <div class="language-bar-container">
+                                <!-- French Flag SVG -->
+                                <svg class="flag-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="900" height="600" fill="#ED2939"/>
+                                    <rect width="600" height="600" fill="#fff"/>
+                                    <rect width="300" height="600" fill="#002395"/>
+                                </svg>
+                                <span class="country-code">FR</span>
+                                <div class="language-level">
+                                    <div class="language-level-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="language-item">
+                            <div class="language-header">
+                                <span>Anglais</span>
+                                <span class="language-level-text">B2</span>
+                            </div>
+                            <div class="language-bar-container">
+                                <!-- British Flag SVG -->
+                                <svg class="flag-svg" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                                    <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+                                    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                                </svg>
+                                <span class="country-code">GB</span>
+                                <div class="language-level">
+                                    <div class="language-level-fill" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle('print-mode');
+            updateButtonText();
+        }
+
+        function updateButtonText() {
+            const isPrintMode = document.body.classList.contains('print-mode');
+            
+            const modeText = document.getElementById('mode-text');
+            const modeIcon = document.getElementById('mode-icon');
+            const modeTextMobile = document.getElementById('mode-text-mobile');
+            const modeIconMobile = document.getElementById('mode-icon-mobile');
+            
+            if (isPrintMode) {
+                if (modeText) modeText.textContent = 'Écran';
+                if (modeIcon) modeIcon.textContent = '🖥️';
+                if (modeTextMobile) modeTextMobile.textContent = 'Écran';
+                if (modeIconMobile) modeIconMobile.textContent = '🖥️';
+            } else {
+                if (modeText) modeText.textContent = 'Impression';
+                if (modeIcon) modeIcon.textContent = '🖨️';
+                if (modeTextMobile) modeTextMobile.textContent = 'Impression';
+                if (modeIconMobile) modeIconMobile.textContent = '🖨️';
+            }
+        }
+
+        function downloadPDF() {
+            // Print in current mode - NO CHANGE
+            window.print();
+        }
+
+        window.addEventListener('load', () => {
+            const fills = document.querySelectorAll('.language-level-fill');
+            fills.forEach(fill => {
+                const width = fill.style.width;
+                fill.style.width = '0';
+                setTimeout(() => {
+                    fill.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
